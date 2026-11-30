@@ -18,8 +18,12 @@
 #define SORTED 1
 #define NOT_SORTED 0
 
+<<<<<<< HEAD
 typedef struct dictionary
 {
+=======
+typedef struct dictionary {
+>>>>>>> f88ab696dae81860f8f282eb40e26fd99a216b89
     int size;
     int n_data;
     char order;
