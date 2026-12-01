@@ -11,39 +11,57 @@ import random
 # I.A Alineamiento Global: Needleman-Wunsch
 
 def needleman_wunsch_matrix(seq1: str, seq2: str, match: int = 2, mismatch: int = -1, gap: int = -1) -> list[list[int]]:
-    """
-    Construye y devuelve la matriz completa de programación dinámica para el 
-    alineamiento global de dos secuencias mediante el algoritmo Needleman-Wunsch.
+    
+    C = len (seq1)
+    R = len (seq2)
+    Seq = match
+    SNeq = mismatch
+    W = gap
+    #Primero se crean las matrices vacías 
+    M = [ [0 for _ in range(C+1)] for _ in range(R+1)]
+    Q = [ [("", "") for _ in range(C+1)] for _ in range(R+1)]
 
-    La matriz resultante tiene dimensiones (len(seq2) + 1) x (len(seq1) + 1), 
-    donde seq1 se desarrolla a lo largo de las columnas y seq2 a lo largo de las filas.
+    #Y posteriormente se rellenan 
+    for r in range(R+1):
+        M[r][0] = -r
+    for c in range(C+1):
+        M[0][c] = -c
+    for r in range(1,R+1):
+        Q[r][0] = (Q[r-1][0][0]+"-", Q[r-1][0][1]+seq2[r-1])
+    for c in range(1,C+1):
+        Q[0][c] = (Q[0][c-1][0]+seq1[c-1], Q[0][c-1][1]+"-")
 
-    :param seq1: Primera secuencia a alinear (desarrollada en columnas).
-    :param seq2: Segunda secuencia a alinear (desarrollada en filas).
-    :param match: Puntuación acordada para una coincidencia de caracteres.
-    :param mismatch: Penalización por diferencia de caracteres.
-    :param gap: Penalización por introducción de hueco (gap).
-    :return: Matriz de programación dinámica (lista de listas de enteros).
-    """
-    pass
+    for r in range(R+1):
+        M[r][0] = -r
+    for c in range(C+1):
+        M[0][c] = -c
+    for r in range(1,R+1):
+        Q[r][0] = (Q[r-1][0][0]+"-", Q[r-1][0][1]+seq2[r-1])
+    for c in range(1,C+1):
+        Q[0][c] = (Q[0][c-1][0]+seq1[c-1], Q[0][c-1][1]+"-")
+
+
+    return M, Q
 
 def needleman_wunsch_backtracking(matrix: list[list[int]], seq1: str, seq2: str, match: int = 2, mismatch: int = -1, gap: int = -1) -> tuple[str, str, int]:
-    """
-    Reconstruye las secuencias alineadas globalmente y calcula el score total a partir 
-    de la matriz de programación dinámica de Needleman-Wunsch mediante backtracking.
 
-    El backtracking comienza en la esquina inferior derecha (len(seq2), len(seq1)) y 
-    recorre la matriz hasta la esquina superior izquierda (0, 0). 
-    En la estructura de la matriz, seq1 se desarrolla en columnas y seq2 en filas.
+    #   Seq = match
+    #   SNeq = mismatch
+    #   W = gap
+ #for r in range(1,R+1):
+    #for c in range(1,C+1):
+        #Q1 = M[r-1][c-1] + (Seq if str1[c-1]==str2[r-1] else SNeq)
+        #Q2 = M[r-1][c] - W
+        #Q3 = M[r][c-1] - W
+    #     M[r][c] = max([Q1, Q2, Q3])
+    #     if M[r][c] == Q1:
+    #         Q[r][c] = (Q[r-1][c-1][0]+str1[c-1], Q[r-1][c-1][1]+str2[r-1])
+    #     elif M[r][c] == Q2:
+    #         Q[r][c] = (Q[r-1][c][0]+"-", Q[r-1][c][1]+str2[r-1])
+    #     else:
+    #         Q[r][c] = (Q[r][c-1][0]str1[c-1], D[r][c-1][1]+"-")
 
-    :param matrix: Matriz de programación dinámica previamente calculada.
-    :param seq1: Primera secuencia original (desarrollada en columnas).
-    :param seq2: Segunda secuencia original (desarrollada en filas).
-    :param match: Puntuación acordada para una coincidencia.
-    :param mismatch: Penalización por diferencia.
-    :param gap: Penalización por hueco.
-    :return: Tupla con (aligned_seq1, aligned_seq2, total_score).
-    """
+    # return Q[-1][-1]
     pass
 
 # I.B Alineamiento Local: Smith-Waterman
@@ -68,23 +86,34 @@ def smith_waterman_matrix(seq1: str, seq2: str, match: int = 2, mismatch: int = 
     pass
 
 def smith_waterman_backtracking(matrix: list[list[int]], seq1: str, seq2: str, match: int = 2, mismatch: int = -1, gap: int = -1) -> tuple[str, str, int]:
-    """
-    Reconstruye el alineamiento local óptimo y su puntuación a partir de la matriz 
-    de Smith-Waterman mediante backtracking.
+    
+    C = len(seq1)
+    R = len(seq2)
+    Seq = match
+    SNeq = mismatch
+    W = gap
+    
+    M = [ [0 for _ in range(C+1)] for _ in range(R+1)]
+    Q = [ [("", "") for _ in range(C+1)] for _ in range(R+1)]
+    
+    for r in range(1,R+1):
+        for c in range(1,C+1):
+            Q1 = M[r-1][c-1] + (Seq if seq1[c-1]==seq2[r-1] else SNeq)
+            Q2 = M[r-1][c] - W
+            Q3 = M[r][c-1] - W
+            mx = max([Q1, Q2, Q3])
+            M[r][c] = mx
+            if mx <= 0:
+                M[r][c] = 0
+                Q[r][c] = ("","")
+            elif mx == Q1:
+                Q[r][c] = (Q[r-1][c-1][0]+seq1[c-1], Q[r-1][c-1][1]+seq2[r-1])
+            elif mx == Q2:
+                Q[r][c] = (Q[r-1][c][0]+"-", Q[r-1][c][1]+seq2[r-1])
+            else:
+                Q[r][c] = (Q[r][c-1][0]+seq1[c-1], Q[r][c-1][1]+"-")
 
-    Localiza el valor máximo global en la matriz y realiza el backtracking hasta 
-    alcanzar una celda con valor 0. En la matriz, seq1 se desarrolla en columnas 
-    y seq2 en filas.
-
-    :param matrix: Matriz de programación dinámica local previamente calculada.
-    :param seq1: Primera secuencia original (desarrollada en columnas).
-    :param seq2: Segunda secuencia original (desarrollada en filas).
-    :param match: Puntuación por coincidencia.
-    :param mismatch: Penalización por diferencia.
-    :param gap: Penalización por hueco.
-    :return: Tupla con (sub_seq1, sub_seq2, max_score).
-    """
-    pass
+    return M, Q
 
 # =============================================================================
 # II. Optimización de Rutas en una Cuadrícula
