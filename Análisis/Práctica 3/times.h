@@ -11,6 +11,7 @@
 #endif
 
 #include "search.h"
+#include "permutations.h"
 
 typedef struct {
     int size;           /* Dictionary size. */
