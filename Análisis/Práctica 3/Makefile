@@ -1,5 +1,5 @@
 CC = cc -std=c99 -Wall -Wextra
-#CFLAGS = -O3
+CFLAGS = -O3
 LDLIBS = -lm
 
 PROGRAMS = exercise1 \
@@ -46,29 +46,9 @@ datos_apartado5: exercise3
 	./exercise3 --min-size 1000 --max-size 10000 --size_incr 1000 --n_perms 100 --n_keys 10000 --generator uniform --order unsorted --method linear --output unif_noord_lin.txt
 	./exercise3 --min-size 1000 --max-size 10000 --size_incr 1000 --n_perms 100 --n_keys 10000 --generator uniform --order unsorted --method auto --output unif_noord_auto.txt
 
-	# 3. Generador Potencial - Ordenado
-	./exercise3 --min-size 1000 --max-size 10000 --size_incr 1000 --n_perms 100 --n_keys 10000 --generator potential --order sorted --method linear --output pot_ord_lin.txt
-	./exercise3 --min-size 1000 --max-size 10000 --size_incr 1000 --n_perms 100 --n_keys 10000 --generator potential --order sorted --method binary --output pot_ord_bin.txt
-	./exercise3 --min-size 1000 --max-size 10000 --size_incr 1000 --n_perms 100 --n_keys 10000 --generator potential --order sorted --method auto --output pot_ord_auto.txt
-	# 4. Generador Potencial - No ordenado
-	./exercise3 --min-size 1000 --max-size 10000 --size_incr 1000 --n_perms 100 --n_keys 10000 --generator potential --order unsorted --method linear --output pot_noord_lin.txt
-	./exercise3 --min-size 1000 --max-size 10000 --size_incr 1000 --n_perms 100 --n_keys 10000 --generator potential --order unsorted --method auto --output pot_noord_auto.txt
-
-	# 5. Generador Gaussiano - Ordenado
-	./exercise3 --min-size 1000 --max-size 10000 --size_incr 1000 --n_perms 100 --n_keys 10000 --generator gaussian --order sorted --method linear --output gauss_ord_lin.txt
-	./exercise3 --min-size 1000 --max-size 10000 --size_incr 1000 --n_perms 100 --n_keys 10000 --generator gaussian --order sorted --method binary --output gauss_ord_bin.txt
-	./exercise3 --min-size 1000 --max-size 10000 --size_incr 1000 --n_perms 100 --n_keys 10000 --generator gaussian --order sorted --method auto --output gauss_ord_auto.txt
-	# 6. Generador Gaussiano - No ordenado
-	./exercise3 --min-size 1000 --max-size 10000 --size_incr 1000 --n_perms 100 --n_keys 10000 --generator gaussian --order unsorted --method linear --output gauss_noord_lin.txt
-	./exercise3 --min-size 1000 --max-size 10000 --size_incr 1000 --n_perms 100 --n_keys 10000 --generator gaussian --order unsorted --method auto --output gauss_noord_auto.txt
-
 graficas_apartado5:
 	gnuplot grafica1_unif_ord.gp
 	gnuplot grafica2_unif_noord.gp
-	gnuplot grafica3_pot_ord.gp
-	gnuplot grafica4_pot_noord.gp
-	gnuplot grafica5_gauss_ord.gp
-	gnuplot grafica6_gauss_noord.gp
 
 clean:
-	rm -f *.o $(PROGRAMS)
+	rm -f *.o $(PROGRAMS) *.txt *.png *.log
