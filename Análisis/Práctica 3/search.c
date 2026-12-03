@@ -6,7 +6,7 @@ PDICT init_dictionary(int size, char order)
 {
     PDICT p;
 
-    if (size == 0 || (order != SORTED && order != NOT_SORTED))
+    if (size <= 0 || (order != SORTED && order != NOT_SORTED))
     {
         return NULL;
     }
@@ -50,21 +50,22 @@ int insert_dictionary(PDICT dict, int key)
         return ERR;
     }
 
-    if (dict->order == SORTED)
+    if (dict->order == NOT_SORTED)
     {
         dict->table[dict->n_data] = key;
         dict->n_data++;
     }
     else
     {
-        j = dict->size;
-        while (j <= 0 && dict->table[j] > key)
+        j = dict->n_data - 1;
+        while (j >= 0 && dict->table[j] > key)
         {
             dict->table[j + 1] = dict->table[j];
             j--;
             n++;
         }
         dict->table[j + 1] = key;
+        dict->n_data++;
     }
 
     return n;
@@ -88,19 +89,19 @@ int massive_insertion_dictionary(PDICT pdict, int *keys, int n_keys)
 int search_dictionary(PDICT pdict, int key, int *ppos, pfunc_search method)
 {
     int n = 0;
-    if (!pdict || !ppos || !method)
+    if (!pdict || !ppos || !method || pdict->n_data < 1)
     {
         return ERR;
     }
 
-    n += method(pdict->table, 0, pdict->n_data, key, ppos);
+    n += method(pdict->table, 0, pdict->n_data-1, key, ppos);
 
     return n;
 }
 
 int bin_search(int *table, int F, int L, int key, int *ppos)
 {
-    int mid = 0, op;
+    int mid = 0, op = 0;
     if (!table || !ppos)
     {
         return ERR;
@@ -108,6 +109,7 @@ int bin_search(int *table, int F, int L, int key, int *ppos)
 
     if (F > L)
     {
+        *ppos = NOT_FOUND;
         return 1;
     }
 
@@ -138,7 +140,7 @@ int lin_search(int *table, int F, int L, int key, int *ppos)
         return ERR;
     }
 
-    for (i = F; i < L; i++)
+    for (i = F; i <= L; i++)
     {
         op++;
         if (table[i] == key)
@@ -159,7 +161,7 @@ int lin_auto_search(int *table, int F, int L, int key, int *ppos)
         return ERR;
     }
 
-    for (i = F; i < L; i++)
+    for (i = F; i <= L; i++)
     {
         op++;
         if (table[i] == key)

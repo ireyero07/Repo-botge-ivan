@@ -39,6 +39,54 @@ void swap(int *a, int *b)
 }
 
 /***************************************************/
+/* Function: generate_perm Date:                   */
+/* Authors:                                        */
+/*                                                 */
+/* Rutine that generates a random permutation      */
+/*                                                 */
+/* Input:                                          */
+/* int n: number of elements in the permutation    */
+/* Output:                                         */
+/* int *: pointer to integer array                 */
+/* that contains the permitation                   */
+/* or NULL in case of error                        */
+/***************************************************/
+int *generate_perm(int N)
+{
+  int *perm;
+  int i, j, aux;
+
+  if (N <= 0) {
+    return NULL;
+  }
+
+  perm = (int *)malloc(N * sizeof(int));
+
+  if (perm == NULL) {
+    return NULL;
+  }
+
+  for (i = 0; i < N; i++) {
+    perm[i] = i + 1;
+  }
+
+  for (i = 0; i < N; i++) {
+    j = random_num(i, N - 1);
+
+    if (j == ERR) {
+      free(perm);
+      return NULL;
+    }
+
+    aux = perm[i];
+    perm[i] = perm[j];
+    perm[j] = aux;
+    }
+
+    return perm;
+}
+
+/***************************************************/
 /* Function: random_num Date: 02/12/2026           */
 /* Authors:                                        */
 /*                                                 */

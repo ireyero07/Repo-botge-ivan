@@ -12,56 +12,38 @@ import random
 
 def needleman_wunsch_matrix(seq1: str, seq2: str, match: int = 2, mismatch: int = -1, gap: int = -1) -> list[list[int]]:
     
-    C = len (seq1)
-    R = len (seq2)
-    Seq = match
-    SNeq = mismatch
-    W = gap
-    #Primero se crean las matrices vacías 
-    M = [ [0 for _ in range(C+1)] for _ in range(R+1)]
-    Q = [ [("", "") for _ in range(C+1)] for _ in range(R+1)]
+    x = len (seq1) + 1
+    y = len (seq2) + 1
 
+    if x == 1 or y == 1:
+        return [[]]
+
+    
+    matrix = [[0 for _ in range(y)] for _ in range(x)]
+
+    matrix [0][0] = 0
+    
     #Y posteriormente se rellenan 
-    for r in range(R+1):
-        M[r][0] = -r
-    for c in range(C+1):
-        M[0][c] = -c
-    for r in range(1,R+1):
-        Q[r][0] = (Q[r-1][0][0]+"-", Q[r-1][0][1]+seq2[r-1])
-    for c in range(1,C+1):
-        Q[0][c] = (Q[0][c-1][0]+seq1[c-1], Q[0][c-1][1]+"-")
+    for r in range(1, x):
+        matrix[x][0] = x*gap
+    for c in range(1, y):
+        matrix[0][c] = y*gap
 
-    for r in range(R+1):
-        M[r][0] = -r
-    for c in range(C+1):
-        M[0][c] = -c
-    for r in range(1,R+1):
-        Q[r][0] = (Q[r-1][0][0]+"-", Q[r-1][0][1]+seq2[r-1])
-    for c in range(1,C+1):
-        Q[0][c] = (Q[0][c-1][0]+seq1[c-1], Q[0][c-1][1]+"-")
+    for r in range (1, x):
+        for c in range (1, y):
+            if matrix[r-1][c] == matrix [r] [c-1]:
+                extra = 2
+            else:
+                extra = -1
 
+            matrix[x][y] =  max (matrix[r-1][c]-1, matrix[r][c-1]-1, matrix[r-1][c-1]+extra)
 
-    return M, Q
+    return matrix
 
 def needleman_wunsch_backtracking(matrix: list[list[int]], seq1: str, seq2: str, match: int = 2, mismatch: int = -1, gap: int = -1) -> tuple[str, str, int]:
 
-    #   Seq = match
-    #   SNeq = mismatch
-    #   W = gap
- #for r in range(1,R+1):
-    #for c in range(1,C+1):
-        #Q1 = M[r-1][c-1] + (Seq if str1[c-1]==str2[r-1] else SNeq)
-        #Q2 = M[r-1][c] - W
-        #Q3 = M[r][c-1] - W
-    #     M[r][c] = max([Q1, Q2, Q3])
-    #     if M[r][c] == Q1:
-    #         Q[r][c] = (Q[r-1][c-1][0]+str1[c-1], Q[r-1][c-1][1]+str2[r-1])
-    #     elif M[r][c] == Q2:
-    #         Q[r][c] = (Q[r-1][c][0]+"-", Q[r-1][c][1]+str2[r-1])
-    #     else:
-    #         Q[r][c] = (Q[r][c-1][0]str1[c-1], D[r][c-1][1]+"-")
+    #Backtracking
 
-    # return Q[-1][-1]
     pass
 
 # I.B Alineamiento Local: Smith-Waterman
