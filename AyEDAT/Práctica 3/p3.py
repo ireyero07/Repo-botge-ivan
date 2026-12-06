@@ -49,22 +49,7 @@ def needleman_wunsch_backtracking(matrix: list[list[int]], seq1: str, seq2: str,
 # I.B Alineamiento Local: Smith-Waterman
 
 def smith_waterman_matrix(seq1: str, seq2: str, match: int = 2, mismatch: int = -1, gap: int = -1) -> list[list[int]]:
-    """
-    Construye y devuelve la matriz de programación dinámica para el alineamiento 
-    local de dos secuencias mediante el algoritmo Smith-Waterman.
 
-    Aplica inicialización a ceros en los bordes (primera fila y primera columna) 
-    y truncamiento a cero en cada celda para evitar valores negativos. 
-    La matriz tiene dimensiones (len(seq2) + 1) x (len(seq1) + 1), donde seq1 se 
-    desarrolla a lo largo de las columnas y seq2 a lo largo de las filas.
-
-    :param seq1: Primera secuencia a alinear (desarrollada en columnas).
-    :param seq2: Segunda secuencia a alinear (desarrollada en filas).
-    :param match: Puntuación por coincidencia.
-    :param mismatch: Penalización por diferencia.
-    :param gap: Penalización por hueco.
-    :return: Matriz de programación dinámica local (lista de listas de enteros).
-    """
     pass
 
 def smith_waterman_backtracking(matrix: list[list[int]], seq1: str, seq2: str, match: int = 2, mismatch: int = -1, gap: int = -1) -> tuple[str, str, int]:
@@ -104,15 +89,6 @@ def smith_waterman_backtracking(matrix: list[list[int]], seq1: str, seq2: str, m
 # II.A Recursividad Ingenua (Enfoque de Fuerza Bruta)
 
 def min_path_recursive(grid: list[list[int]], i: int, j: int) -> int:
-    """
-    Calcula el coste mínimo para alcanzar la celda (i, j) desde el origen (0, 0) 
-    utilizando una estrategia recursiva pura (fuerza bruta sin memoización).
-
-    :param grid: Matriz rectangular de costes numéricos enteros.
-    :param i: Índice de la fila de la celda destino.
-    :param j: Índice de la columna de la celda destino.
-    :return: Coste acumulado mínimo para llegar a la celda (i, j).
-    """
     # Caso base 1: celda de inicio (0, 0)
     if i == 0 and j == 0:
         return grid[0][0]
@@ -134,13 +110,6 @@ def min_path_recursive(grid: list[list[int]], i: int, j: int) -> int:
 # II.B Programación Dinámica (Enfoque Bottom-Up)
 
 def min_path_dp(grid: list[list[int]]) -> tuple[int, list[list[int]]]:
-    """
-    Calcula el coste mínimo para ir desde la celda (0, 0) hasta (N-1, M-1) 
-    mediante programación dinámica ascendente (bottom-up).
-
-    :param grid: Matriz de costes de dimensiones N x M.
-    :return: Tupla con el coste mínimo global (int) y la matriz dp de costes acumulados.
-    """
     N = len(grid)
     M = len(grid[0])
     
@@ -169,15 +138,6 @@ def min_path_dp(grid: list[list[int]]) -> tuple[int, list[list[int]]]:
 # II.C Reconstrucción de la Ruta Óptima
 
 def get_optimal_path(grid: list[list[int]]) -> tuple[int, list[tuple[int, int]]]:
-    """
-    Reconstruye la secuencia exacta de coordenadas (0, 0) ... (N-1, M-1) que forman 
-    el camino de coste mínimo en la cuadrícula.
-
-    Invoca internamente a min_path_dp(grid) para generar la matriz de costes acumulados.
-
-    :param grid: Matriz original de costes.
-    :return: Tupla con el coste total mínimo y la lista de coordenadas (i, j) de la ruta.
-    """
     # 1. Llamamos a la función del apartado II.B para obtener el coste mínimo y la matriz dp
     min_cost, dp = min_path_dp(grid)
     
@@ -218,39 +178,40 @@ def get_optimal_path(grid: list[list[int]]) -> tuple[int, list[tuple[int, int]]]
 # III.A El comportamiento de una partícula individual
 
 def simulate_single_walk(steps: int) -> tuple[float, float, float]:
-    """
-    Simula la trayectoria bidimensional de una sola partícula que parte desde el origen (0.0, 0.0) 
-    y da un número determinado de pasos en direcciones aleatorias uniformes [0, 2*pi).
 
-    :param steps: Número de pasos a simular.
-    :return: Tupla con la posición final (x, y) y la distancia euclidiana final al origen.
-    """
-    pass
+    if steps == 0:
+        return (0.0, 0.0, 0.0)
+
+    x = 0.0
+    y = 0.0
+
+    for i in range(steps):
+        theta = random.uniform(0, 2 * math.pi)
+        x += math.cos(theta)
+        y += math.sin(theta)
+
+    distance = math.sqrt(math.pow(x,2) + math.pow(y,2))
+
+    return x, y, distance
 
 # III.B El enfoque de Monte Carlo y la Ley de Difusión
 
 def monte_carlo_diffusion_simulation(num_particles: int, num_steps: int) -> float:
-    """
-    Aplica el método de Monte Carlo simulando un conjunto masivo de partículas independientes 
-    para calcular la Distancia Cuadrática Media (R^2).
 
-    :param num_particles: Número total de partículas independientes a simular.
-    :param num_steps: Número de pasos por caminata.
-    :return: Valor de la Distancia Cuadrática Media (R^2).
-    """
-    pass
+    if num_particles == 0:
+        return 0.0
+
+    sum_steps = 0.0
+    for i in range (num_particles):
+        _, _, steps = simulate_single_walk(num_steps)
+        sum_steps += pow(steps,2)
+
+
+    return sum_steps/num_particles
 
 # III.C Confinamiento y barreras absorbentes
 
 def simulate_particle_with_barrier(steps: int, max_radius: float) -> bool:
-    """
-    Simula la caminata paso a paso de una partícula evaluando en cada paso si supera 
-    un radio límite (barrera absorbente).
-
-    :param steps: Número máximo de pasos.
-    :param max_radius: Radio límite de la barrera desde el origen.
-    :return: True si la partícula cruza la barrera en algún paso, False en caso contrario.
-    """
     # 1. Posición inicial en el origen (0.0, 0.0)
     x = 0.0
     y = 0.0
@@ -275,15 +236,6 @@ def simulate_particle_with_barrier(steps: int, max_radius: float) -> bool:
     return False
 
 def calculate_escape_probability(num_particles: int, num_steps: int, max_radius: float) -> float:
-    """
-    Estima la probabilidad de escape de un conjunto de partículas en presencia 
-    de una barrera absorbente mediante el método de Monte Carlo.
-
-    :param num_particles: Número de partículas a simular.
-    :param num_steps: Número máximo de pasos por partícula.
-    :param max_radius: Radio de la barrera absorbente.
-    :return: Probabilidad de escape expresada en el intervalo [0.0, 1.0].
-    """
     # Protección por si se llamara con 0 partículas (evita división por cero)
     if num_particles <= 0:
         return 0.0
