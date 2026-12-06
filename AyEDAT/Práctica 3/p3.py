@@ -31,56 +31,81 @@ def needleman_wunsch_matrix(seq1: str, seq2: str, match: int = 2, mismatch: int 
 
     for r in range (1, x):
         for c in range (1, y):
-            if matrix[r-1][c] == matrix [r] [c-1]:
-                extra = 2
+            if seq2[r - 1] == seq1[c - 1]:
+                score_diag = matrix[r - 1][c - 1] + match
             else:
-                extra = -1
+                score_diag = matrix[r - 1][c - 1] + mismatch
 
-            matrix[x][y] =  max (matrix[r-1][c]-1, matrix[r][c-1]-1, matrix[r-1][c-1]+extra)
+            score_up = matrix[r - 1][c] + gap
+            score_left = matrix[r][c - 1] + gap
+
+            matrix[r][c] = max(score_up, score_left, score_diag)
 
     return matrix
 
 def needleman_wunsch_backtracking(matrix: list[list[int]], seq1: str, seq2: str, match: int = 2, mismatch: int = -1, gap: int = -1) -> tuple[str, str, int]:
 
-    #Backtracking
+    x = len (seq1) 
+    y = len (seq2) 
 
-    pass
+    total_score = matrix[x][y]
+    
+    alx = []
+    aly = []
+
+    #Backtracking
+    while (x > 0 or y > 0):
+        if x == 0:
+            x -= 1
+
+
+
+
+
+    
+    
+
+
+
+    
 
 # I.B Alineamiento Local: Smith-Waterman
 
 def smith_waterman_matrix(seq1: str, seq2: str, match: int = 2, mismatch: int = -1, gap: int = -1) -> list[list[int]]:
 
-    pass
+    x = len (seq1) + 1
+    y = len (seq2) + 1
+    if x == 1 or y == 1:
+        return [[]]
+    
+        
+    matrix = [[0 for _ in range(y)] for _ in range(x)]
+    
+    matrix [0][0] = 0
+        
+    #Y posteriormente se rellenan 
+    for r in range(1, x):
+        matrix[x][0] = 0
+    for c in range(1, y):
+        matrix[0][c] = 0
+
+    for r in range (1, x):
+        for c in range (1, y):
+            if seq2[r - 1] == seq1[c - 1]:
+                score_diag = matrix[r - 1][c - 1] + match
+            else:
+                score_diag = matrix[r - 1][c - 1] + mismatch
+        
+            score_up = matrix[r - 1][c] + gap
+            score_left = matrix[r][c - 1] + gap
+        
+            matrix[r][c] = max(0, score_up, score_left, score_diag)
+        
+    return matrix
 
 def smith_waterman_backtracking(matrix: list[list[int]], seq1: str, seq2: str, match: int = 2, mismatch: int = -1, gap: int = -1) -> tuple[str, str, int]:
     
-    C = len(seq1)
-    R = len(seq2)
-    Seq = match
-    SNeq = mismatch
-    W = gap
-    
-    M = [ [0 for _ in range(C+1)] for _ in range(R+1)]
-    Q = [ [("", "") for _ in range(C+1)] for _ in range(R+1)]
-    
-    for r in range(1,R+1):
-        for c in range(1,C+1):
-            Q1 = M[r-1][c-1] + (Seq if seq1[c-1]==seq2[r-1] else SNeq)
-            Q2 = M[r-1][c] - W
-            Q3 = M[r][c-1] - W
-            mx = max([Q1, Q2, Q3])
-            M[r][c] = mx
-            if mx <= 0:
-                M[r][c] = 0
-                Q[r][c] = ("","")
-            elif mx == Q1:
-                Q[r][c] = (Q[r-1][c-1][0]+seq1[c-1], Q[r-1][c-1][1]+seq2[r-1])
-            elif mx == Q2:
-                Q[r][c] = (Q[r-1][c][0]+"-", Q[r-1][c][1]+seq2[r-1])
-            else:
-                Q[r][c] = (Q[r][c-1][0]+seq1[c-1], Q[r][c-1][1]+"-")
-
-    return M, Q
+    pass
 
 # =============================================================================
 # II. Optimización de Rutas en una Cuadrícula

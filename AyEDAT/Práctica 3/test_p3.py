@@ -1,13 +1,10 @@
 import random
-from p3 import calculate_escape_probability
+from p3 import simulate_single_walk
 
-# Fijamos una semilla para reproducir los resultados
-random.seed(42)
 
-num_particulas = 1000
-radio_maximo = 15
+x,y,product = simulate_single_walk (50)
 
-for pasos in [50, 200, 500]:
-    prob = calculate_escape_probability(num_particulas, pasos, radio_maximo)
-    porcentaje = prob * 100
-    print(f"Pasos: {pasos:3d} | Probabilidad: {prob:.4f} ({porcentaje:.2f}%)")
+print(f"{x:.3f}")
+print(f"{y:.3f}")
+print(f"{product:.3f}")
+
