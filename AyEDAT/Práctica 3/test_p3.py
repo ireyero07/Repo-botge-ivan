@@ -1,10 +1,9 @@
 import random
-from p3 import simulate_single_walk
+from p3 import monte_carlo_diffusion_simulation
 
 
-x,y,product = simulate_single_walk (50)
+x = monte_carlo_diffusion_simulation(1000, 1000)
 
 print(f"{x:.3f}")
-print(f"{y:.3f}")
-print(f"{product:.3f}")
+
 

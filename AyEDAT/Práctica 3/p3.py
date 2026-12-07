@@ -45,29 +45,56 @@ def needleman_wunsch_matrix(seq1: str, seq2: str, match: int = 2, mismatch: int 
 
 def needleman_wunsch_backtracking(matrix: list[list[int]], seq1: str, seq2: str, match: int = 2, mismatch: int = -1, gap: int = -1) -> tuple[str, str, int]:
 
-    x = len (seq1) 
-    y = len (seq2) 
-
-    total_score = matrix[x][y]
+    i = len(seq2)
+    j = len(seq1)
     
-    alx = []
-    aly = []
-
-    #Backtracking
-    while (x > 0 or y > 0):
-        if x == 0:
-            x -= 1
-
-
-
-
-
+    total_score = matrix[i][j]
     
-    
+    al_seq1 = []
+    al_seq2 = []
 
+    while i > 0 or j > 0:
+        if i > 0 and j > 0:
+            if seq2[i - 1] == seq1[j - 1]:
+                expected_diag = match
+            else:
+                expected_diag = mismatch
+                
+            if matrix[i][j] == matrix[i - 1][j - 1] + expected_diag:
+                al_seq2.append(seq2[i - 1])
+                al_seq1.append(seq1[j - 1])
+                i -= 1
+                j -= 1
+                continue
+        
+        if i > 0 and matrix[i][j] == matrix[i - 1][j] + gap:
+            al_seq2.append(seq2[i - 1])
+            al_seq1.append('-')
+            i -= 1
+        elif j > 0 and matrix[i][j] == matrix[i][j - 1] + gap:
+            al_seq2.append('-')
+            al_seq1.append(seq1[j - 1])
+            j -= 1
+        else:
+            # Desempate prioritario: diagonal > arriba > izquierda si las condiciones anteriores fallan por solapamiento de valores
+            if i > 0 and j > 0:
+                al_seq2.append(seq2[i - 1])
+                al_seq1.append(seq1[j - 1])
+                i -= 1
+                j -= 1
+            elif i > 0:
+                al_seq2.append(seq2[i - 1])
+                al_seq1.append('-')
+                i -= 1
+            else:
+                al_seq2.append('-')
+                al_seq1.append(seq1[j - 1])
+                j -= 1
 
+    al_seq1.reverse()
+    al_seq2.reverse()
 
-    
+    return "".join(al_seq1), "".join(al_seq2), total_score
 
 # I.B Alineamiento Local: Smith-Waterman
 
@@ -75,6 +102,7 @@ def smith_waterman_matrix(seq1: str, seq2: str, match: int = 2, mismatch: int = 
 
     x = len (seq1) + 1
     y = len (seq2) + 1
+
     if x == 1 or y == 1:
         return [[]]
     
@@ -105,7 +133,52 @@ def smith_waterman_matrix(seq1: str, seq2: str, match: int = 2, mismatch: int = 
 
 def smith_waterman_backtracking(matrix: list[list[int]], seq1: str, seq2: str, match: int = 2, mismatch: int = -1, gap: int = -1) -> tuple[str, str, int]:
     
-    pass
+    n = len(matrix)
+    m = len(matrix[0])
+    
+    # Encontrar el primer valor máximo absoluto en toda la matriz
+    max_val = -1
+    max_i, max_j = 0, 0
+    
+    for i in range(n):
+        for j in range(m):
+            if matrix[i][j] > max_val:
+                max_val = matrix[i][j]
+                max_i, max_j = i, j
+
+    i, j = max_i, max_j
+    max_score = max_val
+    
+    al_seq1 = []
+    al_seq2 = []
+
+    # El backtracking se detiene al alcanzar una celda con valor 0
+    while i > 0 and j > 0 and matrix[i][j] > 0:
+        if seq2[i - 1] == seq1[j - 1]:
+            expected_diag = match
+        else:
+            expected_diag = mismatch
+            
+        if matrix[i][j] == matrix[i - 1][j - 1] + expected_diag:
+            al_seq2.append(seq2[i - 1])
+            al_seq1.append(seq1[j - 1])
+            i -= 1
+            j -= 1
+        elif matrix[i][j] == matrix[i - 1][j] + gap:
+            al_seq2.append(seq2[i - 1])
+            al_seq1.append('-')
+            i -= 1
+        elif matrix[i][j] == matrix[i][j - 1] + gap:
+            al_seq2.append('-')
+            al_seq1.append(seq1[j - 1])
+            j -= 1
+        else:
+            break
+
+    al_seq1.reverse()
+    al_seq2.reverse()
+
+    return "".join(al_seq1), "".join(al_seq2), max_score
 
 # =============================================================================
 # II. Optimización de Rutas en una Cuadrícula
@@ -231,8 +304,8 @@ def monte_carlo_diffusion_simulation(num_particles: int, num_steps: int) -> floa
         _, _, steps = simulate_single_walk(num_steps)
         sum_steps += pow(steps,2)
 
-
-    return sum_steps/num_particles
+    total = sum_steps/num_particles
+    return total
 
 # III.C Confinamiento y barreras absorbentes
 
